@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atleta - Exibição Web</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #2c3e50;
+      margin: 0;
+      padding: 24px;
+    }
+    .card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      padding: 32px;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 2rem;
+      color: #1a2533;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .item {
+      background: #f8fbff;
+      border: 1px solid #dce7f0;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .item strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #0f3f72;
+    }
+    .footer {
+      font-size: 0.95rem;
+      color: #7a7f87;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Ficha do Atleta 🚴‍♂️-_ -</h1>
+    <div class="row">
+      <div class="item">
+        <strong>Nome</strong>
+        <span id="nome"></span>
+      </div>
+      <div class="item">
+        <strong>Idade</strong>
+        <span id="idade"></span>
+      </div>
+      <div class="item">
+        <strong>Peso (kg)</strong>
+        <span id="peso"></span>
+      </div>
+      <div class="item">
+        <strong>Altura (m) 📏</strong>
+        <span id="altura"></span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="item">
+        <strong>Notas ✍</strong>
+        <span id="notas"></span>
+      </div>
+      <div class="item">
+        <strong>Categoria 🏃‍♂️</strong>
+        <span id="categoria"></span>
+      </div>
+      <div class="item">
+        <strong>Curso 👨‍🎓🔷</strong>
+        <span id="curso"></span>
+      </div>
+      <div class="item">
+        <strong>IMC ⚖</strong>
+        <span id="imc"></span>
+      </div>
+      <div class="item">
+        <strong>Média Válida 📈</strong>
+        <span id="media"></span>
+      </div>
+    </div>
+
+    <p class="footer">Os valores são calculados com base nos dados do atleta e na média válida que remove a maior e a menor nota.</p>
+    <p class="footer">Versão 1.0 © 2026 * Dev Start *👨‍🎨</p>
+</div>
+
+  <script>
+    class Atleta {
+      constructor(nome, idade, peso, altura, notas, curso = "curso Dev") {
+        this.nome = nome;
+        this.idade = idade;
+        this.peso = peso;
+        this.altura = altura;
+        this.notas = notas;
+        this.curso = curso;
+      }
+
+      calculaCategoria() {
+        if (this.idade >= 9 && this.idade <= 11) return "Infantil";
+        if (this.idade >= 12 && this.idade <= 13) return "Juvenil";
+        if (this.idade >= 14 && this.idade <= 15) return "Intermediário";
+        if (this.idade >= 16 && this.idade <= 35) return "Adulto";
+        return "Sem categoria";
+      }
+
+      calculaIMC() {
+        return this.peso / (this.altura * this.altura);
+      }
+
+      calculaMediaValida() {
+        const notasOrdenadas = this.notas.slice().sort((a, b) => a - b);
+        const notasValidas = notasOrdenadas.slice(1, 4);
+        const soma = notasValidas.reduce((acc, nota) => acc + nota, 0);
+        return soma / notasValidas.length;
+      }
+
+      obtemCategoria() {
+        return this.calculaCategoria();
+      }
+
+      obtemIMC() {
+        return this.calculaIMC();
+      }
+
+      obtemMediaValida() {
+        return this.calculaMediaValida();
+      }
+
+      obtemCurso() {
+        return this.curso;
+      }
+    }
+
+    const atleta = new Atleta("AUGUSTO FELIX", 32, 64, 1.70, [10, 9.34, 8.42, 10, 7.88], "curso Dev");
+
+    document.getElementById("nome").textContent = atleta.nome;
+    document.getElementById("idade").textContent = atleta.idade;
+    document.getElementById("peso").textContent = atleta.peso.toFixed(1);
+    document.getElementById("altura").textContent = atleta.altura.toFixed(2);
+    document.getElementById("notas").textContent = atleta.notas.join(" | ");
+    document.getElementById("categoria").textContent = atleta.obtemCategoria();
+    document.getElementById("curso").textContent = atleta.obtemCurso();
+    document.getElementById("imc").textContent = atleta.obtemIMC().toFixed(2);
+    document.getElementById("media").textContent = atleta.obtemMediaValida().toFixed(2);
+  </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+#  Sistema de Dados de Atletas
+
+Este projeto foi desenvolvido em JavaScript com o objetivo de gerenciar informações de atletas e calcular automaticamente dados importantes como categoria, IMC e média de notas.
+
+---
+
+##  Sobre o projeto
+
+A aplicação simula um sistema utilizado em competições esportivas, onde é possível:
+
+- Armazenar dados de um atleta
+- Calcular sua categoria por idade
+- Calcular o IMC
+- Calcular a média válida das notas
+
+---
+
+##  Funcionalidades
+
+- Cadastro de atleta com:
+  - Nome
+  - Idade
+  - Peso
+  - Altura
+  - Notas
+
+- Cálculo automático de:
+  -  Categoria
+  -  IMC
+  -  Média válida
+
+---
+
+##  Regras de negócio
+
+###  Categoria por idade
+
+| Idade        | Categoria       |
+|-------------|----------------|
+| 9 - 11      | Infantil        |
+| 12 - 13     | Juvenil         |
+| 14 - 15     | Intermediário   |
+| 16 - 30     | Adulto          |
+| Outros      | Sem categoria   |
+
+---
+
+###  Cálculo do IMC
+IMC = peso / (altura × altura)
+
+
+---
+
+### Média válida
+
+- Remove a **maior nota**
+- Remove a **menor nota**
+- Calcula a média das **3 restantes**
+
+---
+
+## Tecnologias utilizadas
+
+- JavaScript (ES6+)
+- Node.js (opcional)
+
+---
+
+## Estrutura do projeto
+
+dados-atletas/
+│
+├── dados-atletas.js
+└── README.md
+---
+
+
+---
+
+## ▶ Como executar o projeto
+
+###  Opção 1: Navegador
+
+1. Abra o navegador (Chrome, Edge, etc.)
+2. Pressione `F12`
+3. Vá até o Console
+4. Cole o código do arquivo `dados-atletas.js`
+5. Pressione Enter
+
+---
+
+###  Opção 2: Node.js
+
+1. Instale o Node.js
+2. Abra o terminal na pasta do projeto
+3. Execute:
+
+```bash
+node dados-atletas.js
